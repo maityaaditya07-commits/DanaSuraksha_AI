@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build && cp -r .next/static .next/standalone/.next/static && cp -r public .next/standalone/public",
-    "start": "PORT=8080 HOSTNAME=0.0.0.0 node .next/standalone/server.js",
+    "start": "PORT=8080 HOSTNAME=0.0.0.0 node --env-file-if-exists=.env.local .next/standalone/server.js",
     "lint": "next lint",
     "test": "node --test tests/*.test.ts"
   },
