@@ -14,7 +14,6 @@
 # Environment
 .env
 .env*.local
-API/.env*
 
 # Debug
 npm-debug.log*
