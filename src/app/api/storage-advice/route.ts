@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
             source: 'fallback_structured',
             model: null,
             summary:
-              'लाइव Gemini AI सेवा के लिए GEMINI_API_KEY कॉन्फ़िगर नहीं है। नीचे आपके अनाज की नमी और भंडारण विधि के आधार पर प्रमाणित व्यावहारिक सलाह दी गई है:',
+              'लाइव AI सेवा अभी ऑफलाइन मोड में है। नीचे आपके अनाज की नमी और भंडारण विधि के आधार पर प्रमाणित व्यावहारिक सलाह दी गई है:',
             practicalSteps: [
               `बोरी में भरने से पहले ${cropInfo.hindiName} की नमी ${cropInfo.safeMoistureMax}% से कम रखें (${plannedMonths} महीने के भंडारण के लिए ≤ ${cropInfo.longTermMoistureMax}%)।`,
               'बोरियों को जमीन से कम से कम 15 सेमी ऊँचे लकड़ी के पटरे (पैलेट) पर और सीलन वाली दीवार से 45–60 सेमी दूर रखें।',
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
           source: 'fallback_structured',
           model: null,
           summary:
-            'Live Gemini AI is awaiting a GEMINI_API_KEY configuration. Below is structured practical guidance aligned with your verified moisture and storage inputs.',
+            'Live AI advisory is currently in offline reference mode. Below is structured practical guidance aligned with your verified moisture and storage inputs.',
           practicalSteps: [
             `Before bagging ${cropInfo.name}, confirm moisture is ≤ ${cropInfo.safeMoistureMax}% (or ≤ ${cropInfo.longTermMoistureMax}% for ${plannedMonths}-month storage).`,
             `For ${storageInfo.label}, keep grain elevated on wooden pallets (15 cm) and 45–60 cm away from damp walls.`,

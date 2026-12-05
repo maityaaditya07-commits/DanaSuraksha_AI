@@ -6,7 +6,7 @@ import { HomeClient } from '@/components/HomeClient';
 export const metadata = buildPageMetadata({
   title: 'AI Grain Storage & Post-Harvest Advisory for Bihar Farmers',
   description:
-    'Protect your maize, wheat, and paddy harvest in Bihar. Check grain moisture risk with Google Gemini AI, compare sell-vs-store returns, and follow verified storage guides.',
+    'Protect your maize, wheat, and paddy harvest in Bihar. Check grain moisture risk with smart AI advisory, compare sell-vs-store returns, and follow verified storage guides.',
   path: '/',
   keywords: [
     'Bihar maize storage',

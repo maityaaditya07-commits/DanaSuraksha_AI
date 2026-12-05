@@ -381,13 +381,37 @@ export function AboutView() {
           </h2>
           <p className="text-sm leading-relaxed text-forest-800/90">
             {hi
-              ? 'हम कभी भी मनगढ़ंत नमी सीमा या झूठे आंकड़े नहीं दिखाते। सभी मानक FAO, ICAR और FCI संदर्भों पर आधारित हैं, और Google Gemini की सलाह को हमेशा अलग दर्शाया जाता है।'
-              : 'We never invent scientific thresholds or fabricate farmer statistics. Deterministic evaluations use standard FAO, ICAR, and FCI benchmarks, and Gemini suggestions are always clearly separated.'}
+              ? 'हम कभी भी मनगढ़ंत नमी सीमा या झूठे आंकड़े नहीं दिखाते। सभी मानक FAO, ICAR और FCI संदर्भों पर आधारित हैं, और AI द्वारा दिए गए सुझावों को हमेशा अलग दर्शाया जाता है।'
+              : 'We never invent scientific thresholds or fabricate farmer statistics. Deterministic evaluations use standard FAO, ICAR, and FCI benchmarks, and AI-generated suggestions are always clearly separated.'}
           </p>
         </div>
       </section>
 
       <TrustBanner />
     </div>
+  );
+}
+
+export function RelatedGuidesBanner() {
+  const { lang } = useLanguage();
+  const hi = lang === 'hi';
+
+  return (
+    <section className="rounded-2xl border border-cream-200 bg-white p-5 sm:p-6 text-sm text-forest-800">
+      <h2 className="font-bold text-forest-950">
+        {hi ? 'संबंधित गाइड और टूल' : 'Related Guides & Tools'}
+      </h2>
+      <div className="mt-3 flex flex-wrap gap-4">
+        <Link href="/grain-moisture-guide" className="font-semibold text-forest-700 underline">
+          {hi ? 'सुरक्षित अनाज नमी मानक →' : 'Safe Grain Moisture Thresholds →'}
+        </Link>
+        <Link href="/maize-storage-guide" className="font-semibold text-forest-700 underline">
+          {hi ? 'बिहार मक्का भंडारण गाइड →' : 'Bihar Maize Storage Guide →'}
+        </Link>
+        <Link href="/sell-vs-store-calculator" className="font-semibold text-forest-700 underline">
+          {hi ? 'बेचें या रखें कैलकुलेटर →' : 'Sell vs Store Calculator →'}
+        </Link>
+      </div>
+    </section>
   );
 }

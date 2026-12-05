@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Sprout } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { UI_TEXT } from '@/data/translations';
+import { GeminiHelpLink } from '@/components/GeminiHelpLink';
 
 export function Footer() {
   const { lang } = useLanguage();
@@ -79,11 +80,14 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/sitemap.xml" className="hover:text-white transition-colors">
-                  XML Sitemap
+                  {lang === 'hi' ? 'साइटमैप (XML)' : 'XML Sitemap'}
                 </Link>
               </li>
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-cream-300/80">
+            <div className="mt-4">
+              <GeminiHelpLink variant="pill" />
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-cream-300/80">
               {t.footer.disclaimer}
             </p>
           </div>

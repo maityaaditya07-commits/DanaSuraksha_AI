@@ -19,6 +19,7 @@ import {
 } from '@/data/crops';
 import { useLanguage } from '@/context/LanguageContext';
 import { saveAssessmentRecord } from '@/components/SavedAssessments';
+import { GeminiHelpLink } from '@/components/GeminiHelpLink';
 
 interface ApiResponse {
   verifiedAssessment: RiskAssessmentResult;
@@ -165,7 +166,7 @@ export function RiskCheckerClient() {
           emptyList: [
             '1. आपके द्वारा दी गई माप (किसान इनपुट)',
             '2. प्रमाणित मानक जाँच (FAO / ICAR / FCI)',
-            '3. व्यावहारिक AI सलाह (Google Gemini)',
+            '3. व्यावहारिक AI सलाह',
           ],
           farmerInputTitle: 'किसान द्वारा दी गई जानकारी',
           verifiedBadge: 'प्रमाणित मानक जाँच (FAO / ICAR / FCI)',
@@ -200,7 +201,7 @@ export function RiskCheckerClient() {
           emptyList: [
             '1. Farmer-Provided Measurements',
             '2. Verified Reference Assessment (FAO / ICAR / FCI)',
-            '3. AI-Generated Practical Guidance (Google Gemini)',
+            '3. AI-Generated Practical Guidance',
           ],
           farmerInputTitle: 'Farmer-Provided Measurements',
           verifiedBadge: 'Verified Reference Assessment (FAO / ICAR / FCI)',
@@ -506,7 +507,14 @@ export function RiskCheckerClient() {
                   <Sparkles className="h-5 w-5 text-forest-700" aria-hidden="true" />
                   <span className="text-xs font-bold uppercase tracking-wider text-forest-800">
                     {txt.aiBadge} (
-                    {result.aiGuidance.source === 'gemini' ? 'Google Gemini' : 'Reference Advisory'})
+                    {result.aiGuidance.source === 'gemini'
+                      ? lang === 'hi'
+                        ? 'स्मार्ट सलाह'
+                        : 'Smart Advisory'
+                      : lang === 'hi'
+                        ? 'संदर्भ सलाह'
+                        : 'Reference Advisory'}
+                    )
                   </span>
                 </div>
                 <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-forest-800 border border-forest-200">
@@ -539,6 +547,8 @@ export function RiskCheckerClient() {
                 </p>
               </div>
             </section>
+
+            <GeminiHelpLink variant="banner" />
           </div>
         )}
       </div>

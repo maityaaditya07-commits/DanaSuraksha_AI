@@ -16,6 +16,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { useVoiceAssistant } from '@/context/VoiceContext';
 import { UI_TEXT } from '@/data/translations';
+import { GeminiHelpLink } from '@/components/GeminiHelpLink';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -109,6 +110,9 @@ export function Navbar() {
                 हिंदी
               </button>
             </div>
+
+            {/* Connective External AI Helper Icon */}
+            <GeminiHelpLink variant="icon" />
 
             {/* Ask DanaSuraksha Mic Button (Desktop & Tablet) */}
             <button

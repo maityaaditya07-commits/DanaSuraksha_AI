@@ -4,60 +4,43 @@ import React, { useMemo, useState } from 'react';
 import { Calculator, AlertCircle, TrendingUp, Info } from 'lucide-react';
 import { CROPS, type CropId } from '@/data/crops';
 import { useLanguage } from '@/context/LanguageContext';
+import { calculateSellVsStore } from '@/lib/calculator';
 
 export function SellVsStoreClient() {
   const { lang } = useLanguage();
   const [crop, setCrop] = useState<CropId>('maize');
-  const [quantityQuintals, setQuantityQuintals] = useState<number>(40);
-  const [harvestPrice, setHarvestPrice] = useState<number>(1950);
-  const [expectedFuturePrice, setExpectedFuturePrice] = useState<number>(2350);
-  const [storageMonths, setStorageMonths] = useState<number>(4);
-  const [bagAndStorageCostPerQuintal, setBagAndStorageCostPerQuintal] = useState<number>(85);
-  const [dryingCostPerQuintal, setDryingCostPerQuintal] = useState<number>(30);
-  const [expectedLossPercent, setExpectedLossPercent] = useState<number>(2.0);
-  const [monthlyInterestPercent, setMonthlyInterestPercent] = useState<number>(1.0);
+  const [quantityQuintals, setQuantityQuintals] = useState<string>('40');
+  const [harvestPrice, setHarvestPrice] = useState<string>('1950');
+  const [expectedFuturePrice, setExpectedFuturePrice] = useState<string>('2350');
+  const [storageMonths, setStorageMonths] = useState<string>('4');
+  const [bagAndStorageCostPerQuintal, setBagAndStorageCostPerQuintal] = useState<string>('85');
+  const [dryingCostPerQuintal, setDryingCostPerQuintal] = useState<string>('30');
+  const [expectedLossPercent, setExpectedLossPercent] = useState<string>('2');
+  const [monthlyInterestPercent, setMonthlyInterestPercent] = useState<string>('1');
 
-  const calc = useMemo(() => {
-    const qty = Math.max(1, quantityQuintals);
-    const immediateRevenue = qty * harvestPrice;
+  const numQty = Math.max(1, Number(quantityQuintals) || 1);
+  const numHarvestPrice = Math.max(0, Number(harvestPrice) || 0);
+  const numFuturePrice = Math.max(0, Number(expectedFuturePrice) || 0);
+  const numMonths = Math.max(1, Math.min(12, Number(storageMonths) || 1));
+  const numBagCost = Math.max(0, Number(bagAndStorageCostPerQuintal) || 0);
+  const numDryingCost = Math.max(0, Number(dryingCostPerQuintal) || 0);
+  const numLoss = Math.min(30, Math.max(0, Number(expectedLossPercent) || 0));
+  const numInterest = Math.max(0, Number(monthlyInterestPercent) || 0);
 
-    const remainingQty = qty * (1 - Math.min(30, Math.max(0, expectedLossPercent)) / 100);
-    const grossFutureRevenue = remainingQty * expectedFuturePrice;
-
-    const totalDryingCost = qty * dryingCostPerQuintal;
-    const totalStorageCost = qty * bagAndStorageCostPerQuintal;
-    const opportunityInterestCost =
-      immediateRevenue * (monthlyInterestPercent / 100) * storageMonths;
-
-    const totalAddedCost = totalDryingCost + totalStorageCost + opportunityInterestCost;
-    const netFutureRevenue = grossFutureRevenue - totalAddedCost;
-    const netDifference = netFutureRevenue - immediateRevenue;
-
-    const breakEvenPrice =
-      remainingQty > 0 ? (immediateRevenue + totalAddedCost) / remainingQty : 0;
-
-    return {
-      immediateRevenue,
-      remainingQty,
-      grossFutureRevenue,
-      totalDryingCost,
-      totalStorageCost,
-      opportunityInterestCost,
-      totalAddedCost,
-      netFutureRevenue,
-      netDifference,
-      breakEvenPrice,
-    };
-  }, [
-    quantityQuintals,
-    harvestPrice,
-    expectedFuturePrice,
-    storageMonths,
-    bagAndStorageCostPerQuintal,
-    dryingCostPerQuintal,
-    expectedLossPercent,
-    monthlyInterestPercent,
-  ]);
+  const calc = useMemo(
+    () =>
+      calculateSellVsStore({
+        quantityQuintals: numQty,
+        harvestPrice: numHarvestPrice,
+        expectedFuturePrice: numFuturePrice,
+        storageMonths: numMonths,
+        bagAndStorageCostPerQuintal: numBagCost,
+        dryingCostPerQuintal: numDryingCost,
+        expectedLossPercent: numLoss,
+        monthlyInterestPercent: numInterest,
+      }),
+    [numQty, numHarvestPrice, numFuturePrice, numMonths, numBagCost, numDryingCost, numLoss, numInterest]
+  );
 
   const formatINR = (val: number) =>
     new Intl.NumberFormat('en-IN', {
@@ -88,17 +71,17 @@ export function SellVsStoreClient() {
           sellBetter: `कटाई पर तुरंत बेचना ${formatINR(Math.abs(calc.netDifference))} से बेहतर है`,
           breakEven: 'सभी खर्च और वजन कमी निकालने के बाद आवश्यक ब्रेक-ईवन भाव:',
           optionA: 'विकल्प A: कटाई पर बेचें',
-          optionADesc: `${quantityQuintals} क्विंटल × ${formatINR(harvestPrice)}/क्विंटल। भंडारण नुकसान का शून्य जोखिम।`,
-          optionB: `विकल्प B: ${storageMonths} माह बाद शुद्ध कमाई`,
-          optionBDesc: `${expectedLossPercent}% कमी के बाद बेचने योग्य वजन: ${calc.remainingQty.toFixed(1)} क्विंटल।`,
+          optionADesc: `${numQty} क्विंटल × ${formatINR(numHarvestPrice)}/क्विंटल। भंडारण नुकसान का शून्य जोखिम।`,
+          optionB: `विकल्प B: ${numMonths} माह बाद शुद्ध कमाई`,
+          optionBDesc: `${numLoss}% कमी के बाद बेचने योग्य वजन: ${calc.remainingQty.toFixed(1)} क्विंटल।`,
           breakdown: 'भंडारण खर्च का विवरण',
           grossFuture: `अनुमानित कुल बिक्री (${calc.remainingQty.toFixed(1)} क्विंटल)`,
           dryingLabel: 'सुखाने और मजदूरी खर्च',
           bagLabel: 'बोरी / गोदाम खर्च',
-          creditLabel: `ब्याज लागत (${storageMonths} माह)`,
+          creditLabel: `ब्याज लागत (${numMonths} माह)`,
           netReturn: 'शुद्ध अनुमानित आय',
           highLossTitle: 'अधिक नुकसान चेतावनी:',
-          highLossBody: `${expectedLossPercent}% वजन या गुणवत्ता नुकसान आपकी कमाई को काफी कम कर देता है। सुरक्षित नमी (≤ ${CROPS[crop].safeMoistureMax}%) और हर्मेटिक बोरी से नुकसान घटाया जा सकता है।`,
+          highLossBody: `${numLoss}% वजन या गुणवत्ता नुकसान आपकी कमाई को काफी कम कर देता है। सुरक्षित नमी (≤ ${CROPS[crop].safeMoistureMax}%) और हर्मेटिक बोरी से नुकसान घटाया सकता है।`,
           disclaimer:
             'अस्वीकरण: भविष्य के मंडी भाव निश्चित नहीं होते। यह कैलकुलेटर केवल शिक्षा और योजना बनाने के लिए है, किसी भाव की गारंटी नहीं देता।',
         }
@@ -120,17 +103,17 @@ export function SellVsStoreClient() {
           sellBetter: `Selling at harvest is better by ${formatINR(Math.abs(calc.netDifference))}`,
           breakEven: 'Break-even future price needed to cover drying, bags, weight loss, and credit cost:',
           optionA: 'Option A: Sell at Harvest',
-          optionADesc: `Immediate cash for ${quantityQuintals} quintals at ${formatINR(harvestPrice)}/qtl. Zero storage spoilage risk.`,
-          optionB: `Option B: Net After Storing ${storageMonths} Mo`,
-          optionBDesc: `Sellable weight after ${expectedLossPercent}% loss: ${calc.remainingQty.toFixed(1)} qtl.`,
+          optionADesc: `Immediate cash for ${numQty} quintals at ${formatINR(numHarvestPrice)}/qtl. Zero storage spoilage risk.`,
+          optionB: `Option B: Net After Storing ${numMonths} Mo`,
+          optionBDesc: `Sellable weight after ${numLoss}% loss: ${calc.remainingQty.toFixed(1)} qtl.`,
           breakdown: 'Cost Breakdown for Storing',
           grossFuture: `Gross Future Sale (${calc.remainingQty.toFixed(1)} qtl)`,
           dryingLabel: 'Drying & Handling',
           bagLabel: 'Bags / Storage Infrastructure',
-          creditLabel: `Credit / Opportunity Cost (${storageMonths} mo)`,
+          creditLabel: `Credit / Opportunity Cost (${numMonths} mo)`,
           netReturn: 'Net Estimated Return',
           highLossTitle: 'High Loss Warning:',
-          highLossBody: `A ${expectedLossPercent}% storage loss significantly erodes your margin. Reducing moisture to ≤ ${CROPS[crop].safeMoistureMax}% and using hermetic bags can help minimize losses.`,
+          highLossBody: `A ${numLoss}% storage loss significantly erodes your margin. Reducing moisture to ≤ ${CROPS[crop].safeMoistureMax}% and using hermetic bags can help minimize losses.`,
           disclaimer:
             'Disclaimer: Future mandi prices are uncertain and depend on market arrivals and quality grade. This calculator is an educational planning aid, not a price guarantee.',
         };
@@ -176,7 +159,7 @@ export function SellVsStoreClient() {
               min={1}
               max={5000}
               value={quantityQuintals}
-              onChange={(e) => setQuantityQuintals(Math.max(1, Number(e.target.value) || 1))}
+              onChange={(e) => setQuantityQuintals(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -188,10 +171,10 @@ export function SellVsStoreClient() {
             <input
               id="calc-harvest-price"
               type="number"
-              min={500}
+              min={0}
               step={50}
               value={harvestPrice}
-              onChange={(e) => setHarvestPrice(Math.max(0, Number(e.target.value) || 0))}
+              onChange={(e) => setHarvestPrice(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -203,10 +186,10 @@ export function SellVsStoreClient() {
             <input
               id="calc-future-price"
               type="number"
-              min={500}
+              min={0}
               step={50}
               value={expectedFuturePrice}
-              onChange={(e) => setExpectedFuturePrice(Math.max(0, Number(e.target.value) || 0))}
+              onChange={(e) => setExpectedFuturePrice(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -221,7 +204,7 @@ export function SellVsStoreClient() {
               min={1}
               max={12}
               value={storageMonths}
-              onChange={(e) => setStorageMonths(Math.max(1, Math.min(12, Number(e.target.value) || 1)))}
+              onChange={(e) => setStorageMonths(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -237,7 +220,7 @@ export function SellVsStoreClient() {
               max={30}
               step={0.5}
               value={expectedLossPercent}
-              onChange={(e) => setExpectedLossPercent(Math.max(0, Math.min(30, Number(e.target.value) || 0)))}
+              onChange={(e) => setExpectedLossPercent(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -252,7 +235,7 @@ export function SellVsStoreClient() {
               min={0}
               step={10}
               value={bagAndStorageCostPerQuintal}
-              onChange={(e) => setBagAndStorageCostPerQuintal(Math.max(0, Number(e.target.value) || 0))}
+              onChange={(e) => setBagAndStorageCostPerQuintal(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -267,7 +250,7 @@ export function SellVsStoreClient() {
               min={0}
               step={10}
               value={dryingCostPerQuintal}
-              onChange={(e) => setDryingCostPerQuintal(Math.max(0, Number(e.target.value) || 0))}
+              onChange={(e) => setDryingCostPerQuintal(e.target.value)}
               className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
             />
           </div>
@@ -284,7 +267,7 @@ export function SellVsStoreClient() {
             max={5}
             step={0.25}
             value={monthlyInterestPercent}
-            onChange={(e) => setMonthlyInterestPercent(Math.max(0, Number(e.target.value) || 0))}
+            onChange={(e) => setMonthlyInterestPercent(e.target.value)}
             className="w-full rounded-xl border border-cream-300 px-3 py-2.5 text-sm focus-ring"
           />
           <p className="mt-1 text-xs text-forest-700">{txt.interestNote}</p>
@@ -362,7 +345,7 @@ export function SellVsStoreClient() {
           </div>
         </div>
 
-        {expectedLossPercent >= 5 && (
+        {numLoss >= 5 && (
           <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-900">
             <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
             <p>

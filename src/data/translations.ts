@@ -107,7 +107,7 @@ export const UI_TEXT: Record<
       badge: 'Built for Bihar Maize, Wheat & Paddy Farmers',
       title: 'Protect Every Quintal After Harvest. Store Smarter, Sell Better.',
       subtitle:
-        'Practical grain storage guidance combining verified FAO, ICAR, and FCI moisture benchmarks with Google Gemini advisory—designed for Bihar’s harvests and monsoon humidity.',
+        'Practical grain storage guidance combining verified FAO, ICAR, and FCI moisture benchmarks with smart AI advisory—designed for Bihar’s harvests and monsoon humidity.',
       primaryCta: 'Check Storage Risk',
       secondaryCta: 'Sell vs Store Calculator',
       voiceCta: 'Ask DanaSuraksha',
@@ -123,7 +123,7 @@ export const UI_TEXT: Record<
         'Built for mobile use in the field, mandi, or village godown—fast, clear, and transparent.',
       riskTitle: 'AI Storage Risk Checker',
       riskDesc:
-        'Check crop moisture against verified benchmarks and get practical Google Gemini storage advice.',
+        'Check crop moisture against verified benchmarks and get practical AI storage advice.',
       calcTitle: 'Sell vs Store Calculator',
       calcDesc:
         'Compare selling at harvest vs storing after drying, bag costs, weight loss, and loan interest.',
@@ -211,9 +211,9 @@ export const UI_TEXT: Record<
     },
     trust: {
       title: 'Verified Benchmarks + Transparent AI Guidance',
-      body: 'Moisture benchmarks are grounded in FAO, ICAR, and FCI post-harvest references. Farmer-entered measurements and Gemini AI suggestions are always clearly separated.',
+      body: 'Moisture benchmarks are grounded in FAO, ICAR, and FCI post-harvest references. Farmer-entered measurements and AI-generated suggestions are always clearly separated.',
       compact:
-        'Verified FAO/ICAR/FCI benchmarks are shown separately from farmer inputs and Gemini AI suggestions.',
+        'Verified FAO/ICAR/FCI benchmarks are shown separately from farmer inputs and AI suggestions.',
       contaminationWarning:
         'Important: An AI text assessment cannot confirm aflatoxin or food safety. If mold, heating, or contamination is suspected, seek testing at your local KVK or accredited laboratory.',
     },
@@ -226,7 +226,7 @@ export const UI_TEXT: Record<
       disclaimer:
         'Educational advisory tool. Always verify MSP procurement norms, lab testing, and pest treatments with your local KVK or PACS.',
       copyright: 'DanaSuraksha AI. Built for Bihar agricultural resilience.',
-      poweredBy: 'Verified post-harvest benchmarks & Google Gemini.',
+      poweredBy: 'Built on verified post-harvest benchmarks & smart advisory.',
     },
   },
   hi: {
@@ -246,7 +246,7 @@ export const UI_TEXT: Record<
       badge: 'बिहार के मक्का, गेहूँ और धान किसानों के लिए',
       title: 'कटाई के बाद हर क्विंटल अनाज सुरक्षित रखें। सही भंडारण, बेहतर कमाई।',
       subtitle:
-        'दानासुरक्षा AI प्रमाणित FAO, ICAR और FCI नमी मानकों को Google Gemini की व्यावहारिक सलाह के साथ जोड़ता है—ताकि बिहार के किसान मानसून की नमी, फफूंदी और कीड़ों से अपना अनाज बचा सकें।',
+        'दानासुरक्षा AI प्रमाणित FAO, ICAR और FCI नमी मानकों को स्मार्ट AI की व्यावहारिक सलाह के साथ जोड़ता है—ताकि बिहार के किसान मानसून की नमी, फफूंदी और कीड़ों से अपना अनाज बचा सकें।',
       primaryCta: 'भंडारण जोखिम जाँचें',
       secondaryCta: 'बेचें या रखें कैलकुलेटर',
       voiceCta: 'दानासुरक्षा से पूछें',
@@ -262,7 +262,7 @@ export const UI_TEXT: Record<
         'खेत, मंडी या गाँव के गोदाम में मोबाइल पर आसानी से चलाने के लिए बनाया गया—तेज़, सरल और भरोसेमंद।',
       riskTitle: 'AI भंडारण जोखिम जाँच',
       riskDesc:
-        'अपने अनाज की नमी और भंडारण के तरीके की जाँच करें और Google Gemini से व्यावहारिक सलाह पाएं।',
+        'अपने अनाज की नमी और भंडारण के तरीके की जाँच करें और व्यावहारिक AI सलाह पाएं।',
       calcTitle: 'बेचें या रखें कैलकुलेटर',
       calcDesc:
         'सुखाने, बोरी/गोदाम, वजन घटने और ब्याज के खर्च के बाद कटाई पर बेचने बनाम रखने का मुनाफा देखें।',
@@ -350,9 +350,9 @@ export const UI_TEXT: Record<
     },
     trust: {
       title: 'प्रमाणित मानक + पारदर्शी AI सलाह',
-      body: 'अनाज की नमी के मानक FAO, ICAR और FCI के संदर्भों पर आधारित हैं। किसान द्वारा दी गई जानकारी और Google Gemini के सुझाव हमेशा अलग दिखाए जाते हैं।',
+      body: 'अनाज की नमी के मानक FAO, ICAR और FCI के संदर्भों पर आधारित हैं। किसान द्वारा दी गई जानकारी और AI के सुझाव हमेशा अलग दिखाए जाते हैं।',
       compact:
-        'प्रमाणित FAO/ICAR/FCI मानक, किसान के इनपुट और Gemini AI सुझाव अलग-अलग दिखाए गए हैं।',
+        'प्रमाणित FAO/ICAR/FCI मानक, किसान के इनपुट और AI सुझाव अलग-अलग दिखाए गए हैं।',
       contaminationWarning:
         'ज़रूरी चेतावनी: AI टेक्स्ट जाँच एफ्लाटॉक्सिन या खाद्य सुरक्षा की पुष्टि नहीं करती। फफूंदी, बदबू या खराबी का संदेह हो तो अपने नज़दीकी KVK या लैब में जाँच कराएं।',
     },
@@ -365,7 +365,7 @@ export const UI_TEXT: Record<
       disclaimer:
         'यह एक शैक्षिक सलाह टूल है। MSP खरीद मानक, लैब जाँच और कीटनाशक उपयोग की पुष्टि हमेशा अपने नज़दीकी KVK या पैक्स (PACS) से करें।',
       copyright: 'दानासुरक्षा AI। बिहार के किसानों की मदद के लिए निर्मित।',
-      poweredBy: 'प्रमाणित भंडारण मानक और Google Gemini द्वारा संचालित।',
+      poweredBy: 'प्रमाणित भंडारण मानक और स्मार्ट सलाह द्वारा संचालित।',
     },
   },
 };

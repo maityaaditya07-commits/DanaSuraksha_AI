@@ -6,7 +6,7 @@ import { AboutView } from '@/components/GuidePagesClient';
 export const metadata = buildPageMetadata({
   title: 'About DanaSuraksha AI — Mission, Scientific Grounding & Trust',
   description:
-    'Learn how DanaSuraksha AI helps Bihar farmers reduce post-harvest grain losses with verified FAO/ICAR/FCI moisture thresholds and transparent Google Gemini AI guidance.',
+    'Learn how DanaSuraksha AI helps Bihar farmers reduce post-harvest grain losses with verified FAO/ICAR/FCI moisture thresholds and transparent AI guidance.',
   path: '/about',
   keywords: ['About DanaSuraksha AI', 'Bihar agritech', 'post-harvest AI advisory'],
 });

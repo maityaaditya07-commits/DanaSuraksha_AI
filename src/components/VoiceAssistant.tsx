@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { GeminiHelpLink } from '@/components/GeminiHelpLink';
 
 type VoiceState = 'idle' | 'listening' | 'processing' | 'speaking';
 
@@ -197,7 +198,7 @@ export function VoiceAssistantModal({
           placeholder: 'अपना सवाल लिखें (जैसे: क्या मेरा मक्का भंडारण के लिए तैयार है?)',
           examplesTitle: 'उदाहरण सवाल:',
           askBtn: 'पूछें',
-          aiBadge: 'Gemini AI उत्तर',
+          aiBadge: 'स्मार्ट AI उत्तर',
           fallbackBadge: 'संदर्भ सलाह',
         }
       : {
@@ -213,7 +214,7 @@ export function VoiceAssistantModal({
           placeholder: 'Type your question (e.g., How should I store maize in monsoon?)',
           examplesTitle: 'Example questions:',
           askBtn: 'Ask',
-          aiBadge: 'Gemini AI Answer',
+          aiBadge: 'Smart AI Answer',
           fallbackBadge: 'Reference Guidance',
         };
 
@@ -384,6 +385,9 @@ export function VoiceAssistantModal({
             <div className="flex items-start gap-2 rounded-xl bg-amber-50 p-2.5 text-xs text-amber-950 border border-amber-200">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" aria-hidden="true" />
               <span>{reply.warning}</span>
+            </div>
+            <div className="pt-1 flex justify-end">
+              <GeminiHelpLink variant="pill" />
             </div>
           </div>
         )}
