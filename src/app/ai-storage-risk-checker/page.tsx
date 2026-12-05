@@ -4,6 +4,7 @@ import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 import { RiskCheckerClient } from '@/components/RiskCheckerClient';
 import { TrustBanner } from '@/components/TrustBanner';
 import { JsonLd } from '@/components/JsonLd';
+import { ToolPageHeader } from '@/components/ToolPageHeader';
 
 export const metadata = buildPageMetadata({
   title: 'AI Storage Risk Checker for Maize, Wheat & Rice',
@@ -33,29 +34,21 @@ export default function AiStorageRiskCheckerPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-        <header className="max-w-3xl space-y-3">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium text-forest-700">
-            <Link href="/" className="hover:underline">
-              Home
-            </Link>{' '}
-            / <span className="text-forest-950">AI Storage Risk Checker</span>
-          </nav>
-          <h1 className="font-serif text-3xl font-semibold text-forest-950 sm:text-4xl">
-            AI Storage Risk Checker
-          </h1>
-          <p className="text-base leading-relaxed text-forest-800/90">
-            Check whether your maize, wheat, or paddy is safe to store. We first evaluate your
-            inputs against standard FAO/ICAR/FCI moisture thresholds, then generate practical,
-            Bihar-specific next steps with Google Gemini.
-          </p>
-        </header>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8 space-y-7">
+        <ToolPageHeader
+          enBreadcrumb="AI Storage Risk Checker"
+          hiBreadcrumb="AI भंडारण जोखिम जाँच"
+          enTitle="AI Storage Risk Checker"
+          hiTitle="AI अनाज भंडारण जोखिम जाँच"
+          enSubtitle="Check whether your maize, wheat, or paddy is safe to store. We first evaluate your inputs against standard FAO/ICAR/FCI moisture thresholds, then generate practical, Bihar-specific next steps with Google Gemini."
+          hiSubtitle="जाँचें कि आपका मक्का, गेहूँ या धान भंडारण के लिए सुरक्षित है या नहीं। हम पहले FAO/ICAR/FCI के प्रमाणित नमी मानकों से जाँच करते हैं, फिर Google Gemini से व्यावहारिक सलाह देते हैं।"
+        />
 
         <TrustBanner compact />
 
         <RiskCheckerClient />
 
-        <section className="rounded-2xl border border-cream-200 bg-white p-6 text-sm text-forest-800">
+        <section className="rounded-2xl border border-cream-200 bg-white p-5 sm:p-6 text-sm text-forest-800">
           <h2 className="font-bold text-forest-950">Related Guides &amp; Tools</h2>
           <div className="mt-3 flex flex-wrap gap-4">
             <Link href="/grain-moisture-guide" className="font-semibold text-forest-700 underline">

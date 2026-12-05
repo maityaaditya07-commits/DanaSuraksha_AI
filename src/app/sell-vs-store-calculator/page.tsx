@@ -1,9 +1,9 @@
 import React from 'react';
-import Link from 'next/link';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 import { SellVsStoreClient } from '@/components/SellVsStoreClient';
 import { TrustBanner } from '@/components/TrustBanner';
 import { JsonLd } from '@/components/JsonLd';
+import { ToolPageHeader } from '@/components/ToolPageHeader';
 
 export const metadata = buildPageMetadata({
   title: 'Sell vs Store Financial Calculator for Bihar Farmers',
@@ -32,23 +32,15 @@ export default function SellVsStoreCalculatorPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-        <header className="max-w-3xl space-y-3">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium text-forest-700">
-            <Link href="/" className="hover:underline">
-              Home
-            </Link>{' '}
-            / <span className="text-forest-950">Sell vs Store Calculator</span>
-          </nav>
-          <h1 className="font-serif text-3xl font-semibold text-forest-950 sm:text-4xl">
-            Sell vs Store Financial Calculator
-          </h1>
-          <p className="text-base leading-relaxed text-forest-800/90">
-            Holding grain after harvest only pays off if the future price beats your drying costs,
-            bags or godown fees, physical weight loss, and credit interest. Use this calculator to
-            find your exact break-even price.
-          </p>
-        </header>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8 space-y-7">
+        <ToolPageHeader
+          enBreadcrumb="Sell vs Store Calculator"
+          hiBreadcrumb="बेचें या रखें कैलकुलेटर"
+          enTitle="Sell vs Store Financial Calculator"
+          hiTitle="बेचें या रखें — आर्थिक तुलना कैलकुलेटर"
+          enSubtitle="Holding grain after harvest only pays off if the future price beats your drying costs, bags or godown fees, physical weight loss, and credit interest. Use this calculator to find your exact break-even price."
+          hiSubtitle="कटाई के बाद अनाज रोककर रखना तभी फायदेमंद है जब भविष्य का भाव आपके सुखाने, बोरी/गोदाम, वजन घटने और ब्याज के खर्च से अधिक हो। अपना सही ब्रेक-ईवन भाव जानें।"
+        />
 
         <SellVsStoreClient />
 

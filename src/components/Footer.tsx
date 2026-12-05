@@ -1,10 +1,17 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Sprout } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import { UI_TEXT } from '@/data/translations';
 
 export function Footer() {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang];
+
   return (
-    <footer className="border-t border-cream-200 bg-forest-950 text-cream-100">
+    <footer className="border-t border-cream-200 bg-forest-950 text-cream-100 pb-20 lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
@@ -15,24 +22,23 @@ export function Footer() {
               <span className="text-lg font-bold tracking-tight">DanaSuraksha AI</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-cream-200/80">
-              Practical, science-grounded post-harvest grain storage guidance and AI risk checks
-              built for Bihar&apos;s maize, wheat, and rice farmers.
+              {t.footer.tagline}
             </p>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-cream-300">
-              Decision Tools
+              {t.footer.toolsHeading}
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/ai-storage-risk-checker" className="hover:text-white transition-colors">
-                  AI Storage Risk Checker
+                  {t.nav.riskChecker}
                 </Link>
               </li>
               <li>
                 <Link href="/sell-vs-store-calculator" className="hover:text-white transition-colors">
-                  Sell vs Store Calculator
+                  {t.nav.calculator}
                 </Link>
               </li>
             </ul>
@@ -40,22 +46,22 @@ export function Footer() {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-cream-300">
-              Bihar Storage Guides
+              {t.footer.guidesHeading}
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/maize-storage-guide" className="hover:text-white transition-colors">
-                  Maize Storage Guide
+                  {t.nav.maizeGuide}
                 </Link>
               </li>
               <li>
                 <Link href="/grain-moisture-guide" className="hover:text-white transition-colors">
-                  Grain Moisture Guide
+                  {t.nav.moistureGuide}
                 </Link>
               </li>
               <li>
                 <Link href="/post-harvest-loss-prevention" className="hover:text-white transition-colors">
-                  Post-Harvest Loss Prevention
+                  {t.nav.lossPrevention}
                 </Link>
               </li>
             </ul>
@@ -63,12 +69,12 @@ export function Footer() {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-cream-300">
-              Project &amp; Trust
+              {t.footer.trustHeading}
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About DanaSuraksha AI
+                  {t.nav.about}
                 </Link>
               </li>
               <li>
@@ -77,16 +83,15 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-cream-300/75">
-              Disclaimer: Educational advisory tool. Always verify chemical/fumigation use and MSP
-              procurement standards with your local KVK or PACS.
+            <p className="mt-4 text-xs leading-relaxed text-cream-300/80">
+              {t.footer.disclaimer}
             </p>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-forest-800 pt-6 text-xs text-cream-300/75 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} DanaSuraksha AI. Built for Bihar agricultural resilience.</p>
-          <p>Powered by verified post-harvest benchmarks &amp; Google Gemini.</p>
+          <p>© {new Date().getFullYear()} {t.footer.copyright}</p>
+          <p>{t.footer.poweredBy}</p>
         </div>
       </div>
     </footer>

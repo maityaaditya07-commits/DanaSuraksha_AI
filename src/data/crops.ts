@@ -18,6 +18,7 @@ export interface CropProfile {
   longTermMoistureMax: number;
   cautionMoistureMax: number;
   harvestSeasonBihar: string;
+  harvestSeasonBiharHi: string;
   majorBiharDistricts: string;
   keyRisks: string[];
   verifiedSourceNote: string;
@@ -33,6 +34,7 @@ export const CROPS: Record<CropId, CropProfile> = {
     longTermMoistureMax: 12.0,
     cautionMoistureMax: 14.5,
     harvestSeasonBihar: 'Rabi (April–May) & Kharif (September–October)',
+    harvestSeasonBiharHi: 'रबी (अप्रैल–मई) और खरीफ (सितंबर–अक्टूबर)',
     majorBiharDistricts: 'Purnia, Katihar, Khagaria, Begusarai, Samastipur, Saharsa, Madhepura',
     keyRisks: [
       'Aflatoxin contamination (Aspergillus flavus) when stored above 13%–14% moisture in warm, humid weather',
@@ -51,6 +53,7 @@ export const CROPS: Record<CropId, CropProfile> = {
     longTermMoistureMax: 12.0,
     cautionMoistureMax: 13.5,
     harvestSeasonBihar: 'Rabi (March–April)',
+    harvestSeasonBiharHi: 'रबी (मार्च–अप्रैल)',
     majorBiharDistricts: 'Rohtas, Kaimur, Buxar, Bhojpur, Siwan, Saran, East & West Champaran',
     keyRisks: [
       'Khapra beetle (Trogoderma granarium) and rice weevil damage during humid monsoon months',
@@ -69,6 +72,7 @@ export const CROPS: Record<CropId, CropProfile> = {
     longTermMoistureMax: 12.5,
     cautionMoistureMax: 14.5,
     harvestSeasonBihar: 'Kharif (November–December) & Summer/Boro (May–June)',
+    harvestSeasonBiharHi: 'खरीफ (नवंबर–दिसंबर) और गरमा/बोरो (मई–जून)',
     majorBiharDistricts: 'Rohtas, Kaimur, Aurangabad, Nalanda, Gaya, Madhubani, Darbhanga',
     keyRisks: [
       'Yellowing, musty odor, and fungal spoilage when freshly harvested Kharif paddy (>16% moisture) is bagged without drying',
