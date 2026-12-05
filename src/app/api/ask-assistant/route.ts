@@ -9,8 +9,10 @@ interface AskRequestBody {
 function getFallbackAnswer(question: string, lang: 'en' | 'hi') {
   const q = question.toLowerCase();
   const isMaize = q.includes('maize') || q.includes('makka') || q.includes('मक्का');
-  const isMonsoon = q.includes('monsoon') || q.includes('rain') || q.includes('बारिश') || q.includes('मानसून');
-  const isMold = q.includes('mold') || q.includes('mould') || q.includes('aflatoxin') || q.includes('फफूंदी');
+  const isMonsoon =
+    q.includes('monsoon') || q.includes('rain') || q.includes('बारिश') || q.includes('मानसून');
+  const isMold =
+    q.includes('mold') || q.includes('mould') || q.includes('aflatoxin') || q.includes('फफूंदी');
 
   if (lang === 'hi') {
     if (isMold) {
@@ -56,28 +58,35 @@ function getFallbackAnswer(question: string, lang: 'en' | 'hi') {
 }
 
 export async function POST(req: NextRequest) {
+  let body: AskRequestBody;
   try {
-    const body = (await req.json()) as AskRequestBody;
-    const question = (body.question || '').trim().slice(0, 400);
-    const lang: 'en' | 'hi' = body.lang === 'hi' ? 'hi' : 'en';
+    body = (await req.json()) as AskRequestBody;
+  } catch {
+    return NextResponse.json({ error: 'Invalid request JSON.' }, { status: 400 });
+  }
 
-    if (!question) {
-      return NextResponse.json(
-        { error: lang === 'hi' ? 'कृपया अपना प्रश्न लिखें या बोलें।' : 'Please enter or speak a question.' },
-        { status: 400 }
-      );
-    }
+  const question = (body.question || '').trim().slice(0, 400);
+  const lang: 'en' | 'hi' = body.lang === 'hi' ? 'hi' : 'en';
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey || apiKey === 'your_gemini_api_key_here') {
-      const fallback = getFallbackAnswer(question, lang);
-      return NextResponse.json({
-        source: 'reference_fallback',
-        answer: fallback.answer,
-        warning: fallback.warning,
-      });
-    }
+  if (!question) {
+    return NextResponse.json(
+      { error: lang === 'hi' ? 'कृपया अपना प्रश्न लिखें या बोलें।' : 'Please enter or speak a question.' },
+      { status: 400 }
+    );
+  }
 
+  const fallback = getFallbackAnswer(question, lang);
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+  if (!apiKey || apiKey === 'your_gemini_api_key_here') {
+    return NextResponse.json({
+      source: 'reference_fallback',
+      answer: fallback.answer,
+      warning: fallback.warning,
+    });
+  }
+
+  try {
     const ai = new GoogleGenAI({ apiKey });
     const prompt = `You are DanaSuraksha AI, a practical post-harvest grain storage advisor for farmers in Bihar, India.
 Respond in ${lang === 'hi' ? 'natural, simple, farmer-friendly Hindi (Devanagari script)' : 'clear, simple English'}.
@@ -104,26 +113,22 @@ Farmer question: "${question}"`;
       const parsed = JSON.parse(raw) as { answer?: string; warning?: string };
       return NextResponse.json({
         source: 'gemini',
-        answer: parsed.answer || getFallbackAnswer(question, lang).answer,
-        warning: parsed.warning || getFallbackAnswer(question, lang).warning,
+        answer: parsed.answer || fallback.answer,
+        warning: parsed.warning || fallback.warning,
       });
     } catch {
       return NextResponse.json({
         source: 'gemini',
-        answer: raw.slice(0, 450),
-        warning: getFallbackAnswer(question, lang).warning,
+        answer: raw.slice(0, 450) || fallback.answer,
+        warning: fallback.warning,
       });
     }
   } catch (err) {
-    console.error('Error in /api/ask-assistant:', err);
-    return NextResponse.json(
-      {
-        source: 'reference_fallback',
-        answer:
-          'Unable to reach AI service right now. Please check our verified Moisture Guide or try again in a moment.',
-        warning: 'Always verify suspected spoilage with your local KVK.',
-      },
-      { status: 200 }
-    );
+    console.error('AI service fallback triggered in /api/ask-assistant:', err);
+    return NextResponse.json({
+      source: 'reference_fallback',
+      answer: fallback.answer,
+      warning: fallback.warning,
+    });
   }
 }
