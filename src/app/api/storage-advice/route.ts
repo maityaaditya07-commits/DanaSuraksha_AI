@@ -166,7 +166,7 @@ Farmer Context:
 Return valid JSON only.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -195,7 +195,7 @@ Return valid JSON only.`;
       verifiedAssessment,
       aiGuidance: {
         source: 'gemini',
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.5-flash-lite',
         summary: parsed.summary || verifiedAssessment.headline,
         practicalSteps: Array.isArray(parsed.practicalSteps)
           ? parsed.practicalSteps.slice(0, 5)
